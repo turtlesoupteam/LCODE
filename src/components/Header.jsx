@@ -8,7 +8,7 @@ import closeIcon from "../assets/icons/close.svg";
 
 const links = [
   ["/", "HOME"],
-  ["/products", "PLAN"],
+  ["/products", "SHOP"],
   ["/event", "EVENT"],
   ["/contact", "CONTACT"],
 ];

@@ -14,6 +14,11 @@ import Contact from "./pages/Contact";
 import Login from "./pages/Login";
 import MyPage from "./pages/MyPage";
 import NotFound from "./pages/NotFound";
+import Saved from "./pages/Saved";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import OrderComplete from "./pages/OrderComplete";
+import { ShopProvider } from "./context/ShopContext";
 import styles from "./App.module.scss";
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -24,6 +29,7 @@ function ScrollTop() {
 }
 export default function App() {
   return (
+    <ShopProvider>
     <div className={styles.app}>
       <ScrollTop />
       <Header />
@@ -32,6 +38,10 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
           <Route path="/products/:productId" element={<ProductDetailPage />} />
+          <Route path="/saved" element={<Saved />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order-complete" element={<OrderComplete />} />
           <Route path="/travel-planner" element={<TravelPlanner />} />
           <Route path="/login" element={<Login />} />
           <Route
@@ -58,5 +68,6 @@ export default function App() {
       <Footer />
       <BottomNav />
     </div>
+    </ShopProvider>
   );
 }
